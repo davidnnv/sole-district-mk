@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-const THEME_KEY = 'rebellion-mk-theme';
+const THEME_KEY = 'sole-district-theme';
 const ThemeContext = createContext(null);
 
 function initialTheme() {
@@ -8,8 +8,7 @@ function initialTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch { /* storage unavailable */ }
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
-  return 'light';
+  return 'dark'; // Sole District is dark by default
 }
 
 export function ThemeProvider({ children }) {

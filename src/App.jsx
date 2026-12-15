@@ -22,12 +22,13 @@ function ScrollToTop() {
 
 export default function App() {
   const { t } = useI18n();
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollToTop />
       <a className="skip-link" href="#main">{t('a11y.skip')}</a>
       <Header />
-      <main id="main">
+      <main id="main" key={pathname} className="page">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />

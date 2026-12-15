@@ -4,6 +4,7 @@ import ProductImage from '../components/ProductImage.jsx';
 import SizeSelector from '../components/SizeSelector.jsx';
 import { displayName, formatPrice, getProductById } from '../data/products.js';
 import { useCart } from '../context/CartContext.jsx';
+import { useTilt } from '../hooks/useTilt.js';
 import { useI18n } from '../context/I18nContext.jsx';
 import { localizeColorway, localizeDescription } from '../utils/localize.js';
 
@@ -12,6 +13,7 @@ export default function ProductPage() {
   const product = getProductById(id);
   const { addItem } = useCart();
   const { t } = useI18n();
+  const tilt = useTilt(7);
   const [index, setIndex] = useState(0);
   const [size, setSize] = useState(null);
   const [error, setError] = useState('');
@@ -39,8 +41,9 @@ export default function ProductPage() {
     <section className="section page-top">
       <div className="container pdp">
         <div className="pdp__gallery">
-          <div className="pdp__main">
+          <div className="pdp__main" ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave}>
             <ProductImage key={product.images[index]} src={product.images[index]} alt={label} eager />
+            <span className="tilt-glare" aria-hidden="true" />
           </div>
           {product.images.length > 1 && (
             <div className="pdp__thumbs">

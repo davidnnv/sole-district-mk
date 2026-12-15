@@ -21,10 +21,12 @@ export default function Footer() {
           <h2 className="footer__h">{t('footer.contact')}</h2>
           <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
         </div>
-        <div className="footer__col">
-          <h2 className="footer__h">{t('footer.follow')}</h2>
-          <a href={STORE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>
+        {STORE.instagram && (
+          <div className="footer__col">
+            <h2 className="footer__h">{t('footer.follow')}</h2>
+            <a href={STORE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        )}
       </div>
       <p className="container footer__legal">{t('footer.legal', { year: new Date().getFullYear() })}</p>
     </footer>

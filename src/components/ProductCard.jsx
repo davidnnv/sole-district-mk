@@ -2,16 +2,19 @@ import { Link } from 'react-router-dom';
 import ProductImage from './ProductImage.jsx';
 import { displayName, formatPrice } from '../data/products.js';
 import { useI18n } from '../context/I18nContext.jsx';
+import { useTilt } from '../hooks/useTilt.js';
 
 export default function ProductCard({ product }) {
   const { t } = useI18n();
+  const tilt = useTilt(9);
   const { id, name, brand, price, images, sizes, isNew } = product;
   return (
     <article className="card">
       <Link to={`/product/${id}`} className="card__link">
-        <div className="card__media">
+        <div className="card__media" ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave}>
           {isNew && <span className="badge">{t('card.new')}</span>}
           <ProductImage src={images[0]} alt={displayName(product)} />
+          <span className="tilt-glare" aria-hidden="true" />
         </div>
         <div className="card__body">
           <p className="card__brand">{brand}</p>

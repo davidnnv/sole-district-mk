@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { dictionaries } from '../i18n/translations.js';
 
-const LANG_KEY = 'rebellion-mk-lang';
+const LANG_KEY = 'sole-district-lang';
 const LANGS = ['en', 'mk'];
 
 function initialLang() {

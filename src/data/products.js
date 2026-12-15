@@ -5,6 +5,16 @@
 const img = (id, count = 1) => Array.from({ length: count }, (_, i) => `/images/products/${id}-${i + 1}.jpg`);
 
 export const products = [
+  // Sole District drop: photos in /public/images/products (dunk has 3 views for the gallery).
+  { id: 'nike-sb-dunk-low-polaroid', name: 'SB Dunk Low Pro Polaroid', brand: 'Nike', price: 189, colorway: 'Black / White / Multicolor', category: 'Skate', addedAt: '2026-12-14',
+    description: 'Black nubuck, a white leather quarter and an oversized rainbow-gradient Swoosh, with Polaroid details inside the tongue and insole.',
+    images: img('nike-sb-dunk-low-polaroid', 3), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: true, isFeatured: true, bestSeller: true },
+  { id: 'air-jordan-4-bred', name: 'Air Jordan 4 Retro Bred', brand: 'Jordan', price: 259, colorway: 'Black / Cement Grey / Red', category: 'Basketball', addedAt: '2026-12-13',
+    description: 'Black nubuck, cement-grey accents and fire-red details. Visible Air, molded eyelets and the Flight tag.',
+    images: img('air-jordan-4-bred'), sizes: [40, 41, 42, 43, 44, 45, 46], isNew: true, isFeatured: true, bestSeller: true },
+  { id: 'nike-af1-flyknit-low', name: 'Air Force 1 Ultra Flyknit Low', brand: 'Nike', price: 169, colorway: 'Navy / White', category: 'Lifestyle', addedAt: '2026-12-12',
+    description: 'A lightweight Flyknit upper in midnight navy with a white Swoosh and a clean white midsole.',
+    images: img('nike-af1-flyknit-low'), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: true, isFeatured: true, bestSeller: false },
   { id: 'nike-air-force-1-low-white', name: 'Air Force 1 \u201907', brand: 'Nike', price: 129, colorway: 'White', category: 'Lifestyle', addedAt: '2026-09-02',
     description: 'The icon. Clean leather upper and Air cushioning in all-white.',
     images: img('nike-air-force-1-low-white'), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: false, isFeatured: true, bestSeller: true },

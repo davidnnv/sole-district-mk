@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { getProductById } from '../data/products.js';
 
-const KEY = 'rebellion-mk-cart-v1';
+const KEY = 'sole-district-cart-v1';
 const MAX_QTY = 5;
 const CartContext = createContext(null);
 

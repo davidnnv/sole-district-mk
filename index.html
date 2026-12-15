@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="REBELLION MK — premium sneakers by preorder. Nike, Jordan, New Balance." />
-    <title>REBELLION MK — Premium Sneakers</title>
+    <meta name="description" content="SOLE DISTRICT — sneaker store. Premium Nike, Jordan and New Balance by preorder." />
+    <title>SOLE DISTRICT — Sneaker Store</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a0a0a" />
     <script>
       // Apply saved theme + language before first paint (prevents a white flash in dark mode).
       (function () {
         try {
-          var t = localStorage.getItem("rebellion-mk-theme");
-          if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          var t = localStorage.getItem("sole-district-theme");
+          if (t !== "light" && t !== "dark") t = "dark";
           document.documentElement.setAttribute("data-theme", t);
-          var l = localStorage.getItem("rebellion-mk-lang");
+          var l = localStorage.getItem("sole-district-lang");
           if (l === "mk" || l === "en") document.documentElement.lang = l;
         } catch (e) {}
       })();

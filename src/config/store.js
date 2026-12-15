@@ -1,6 +1,6 @@
 // Store contact settings. Change them here and the whole site updates.
 export const STORE = {
-  name: 'REBELLION MK',
+  name: 'SOLE DISTRICT',
   email: 'felloutoscar@gmail.com', // order requests are sent to this address
-  instagram: 'https://www.instagram.com/rebellion_mk/',
+  instagram: 'https://www.instagram.com/soledistrictmk/',
 };

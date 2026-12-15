@@ -4,7 +4,7 @@ import { dictionaries } from '../i18n/translations.js';
 // Shows a readable message instead of a blank page if a component crashes.
 // Sits outside the providers, so it reads the saved language directly.
 function savedLang() {
-  try { return localStorage.getItem('rebellion-mk-lang') === 'mk' ? 'mk' : 'en'; } catch { return 'en'; }
+  try { return localStorage.getItem('sole-district-lang') === 'mk' ? 'mk' : 'en'; } catch { return 'en'; }
 }
 
 export default class ErrorBoundary extends Component {
@@ -15,7 +15,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('REBELLION MK crashed:', error, info?.componentStack);
+    console.error('SOLE DISTRICT crashed:', error, info?.componentStack);
   }
 
   render() {

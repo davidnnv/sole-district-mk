@@ -3,13 +3,13 @@
 // Keys ending in .one / .other are plural forms (used when t() is given { n }).
 
 export const en = {
-  'meta.title': 'REBELLION MK — Premium Sneakers',
+  'meta.title': 'SOLE DISTRICT — Sneaker Store',
   'a11y.skip': 'Skip to content',
   'a11y.menuOpen': 'Open menu',
   'a11y.menuClose': 'Close menu',
   'a11y.primaryNav': 'Primary',
   'a11y.footerNav': 'Footer',
-  'a11y.homeLink': 'REBELLION MK home',
+  'a11y.homeLink': 'SOLE DISTRICT home',
 
   'nav.home': 'Home',
   'nav.shop': 'Shop',
@@ -24,13 +24,20 @@ export const en = {
   'cart.aria.one': 'Shopping cart, {n} item',
   'cart.aria.other': 'Shopping cart, {n} items',
 
-  'hero.eyebrow': 'Preorder · North Macedonia',
-  'hero.title1': 'Step out',
-  'hero.title2': 'of line.',
+  'hero.eyebrow': 'Sneaker store · North Macedonia',
+  'hero.title1': 'Walk the',
+  'hero.title2': 'district.',
+  'hero.chipNew': 'New drop',
   'hero.text': 'Nike, Jordan and New Balance, sourced to order. Pick your pair, send your request, and we confirm availability and delivery with you.',
   'hero.shop': 'Shop Now',
   'hero.new': 'New Arrivals',
 
+  'marquee.1': 'SNEAKER STORE',
+  'marquee.2': 'PREORDER',
+  'marquee.3': 'NORTH MACEDONIA',
+  'home.showcase': 'The District Rotation',
+  'home.showcaseSub': 'The latest pairs on a spin. Hover to pause, tap a pair to open it.',
+  'showcase.aria': 'Rotating showcase of sneakers',
   'home.featured': 'Featured',
   'home.featuredSub': 'Icons worth the wait.',
   'home.new': 'New Arrivals',
@@ -49,11 +56,11 @@ export const en = {
   'how.3.d': 'We confirm availability and delivery with you.',
   'how.fine': 'Products shown are sample listings. Availability is confirmed after your request.',
 
-  'footer.tag': 'Premium sneakers by preorder.',
+  'footer.tag': 'Sneaker store. Premium pairs by preorder.',
   'footer.store': 'Store',
   'footer.contact': 'Contact',
   'footer.follow': 'Follow',
-  'footer.legal': '© {year} REBELLION MK. All rights reserved.',
+  'footer.legal': '© {year} SOLE DISTRICT. All rights reserved.',
 
   'card.new': 'New',
 
@@ -176,7 +183,7 @@ export const en = {
   'act.copy': 'Copy message',
 
   'msg.subject': 'Preorder request {ref}',
-  'msg.hello': 'Hello REBELLION MK! I would like to send a preorder request.',
+  'msg.hello': 'Hello SOLE DISTRICT! I would like to send a preorder request.',
   'msg.ref': 'Order reference: {ref}',
   'msg.total': 'Total: {total}',
   'msg.name': 'Name: {v}',
@@ -202,7 +209,12 @@ export const en = {
   'color.Teal': 'Teal',
   'color.Green': 'Green',
   'color.Cement Grey': 'Cement Grey',
+  'color.Navy': 'Navy',
+  'color.Multicolor': 'Multicolor',
 
+  'p.nike-sb-dunk-low-polaroid': 'Black nubuck, a white leather quarter and an oversized rainbow-gradient Swoosh, with Polaroid details inside the tongue and insole. A skate-ready Dunk with a collector look.',
+  'p.air-jordan-4-bred': 'Black nubuck, cement-grey accents and fire-red details. Visible Air, molded eyelets, mesh side panels and the Flight tag: one of the most wanted Jordan 4s.',
+  'p.nike-af1-flyknit-low': 'A lightweight Flyknit upper in midnight navy with a white Swoosh and a clean white midsole. The AF1 silhouette, rebuilt to feel almost weightless.',
   'p.nike-air-force-1-low-white': 'The icon. Clean leather upper and Air cushioning in all-white.',
   'p.nike-dunk-low-red': 'Court-born silhouette in a bold red and white colorway.',
   'p.air-jordan-1-retro-high-og': 'The 1985 original, rebuilt with premium leather and high-top support.',
@@ -216,13 +228,13 @@ export const en = {
 };
 
 export const mk = {
-  'meta.title': 'REBELLION MK — Врвни патики',
+  'meta.title': 'SOLE DISTRICT — Продавница за патики',
   'a11y.skip': 'Премини на содржината',
   'a11y.menuOpen': 'Отвори мени',
   'a11y.menuClose': 'Затвори мени',
   'a11y.primaryNav': 'Главна навигација',
   'a11y.footerNav': 'Навигација во подножје',
-  'a11y.homeLink': 'REBELLION MK почетна',
+  'a11y.homeLink': 'SOLE DISTRICT почетна',
 
   'nav.home': 'Почетна',
   'nav.shop': 'Продавница',
@@ -237,13 +249,20 @@ export const mk = {
   'cart.aria.one': 'Кошничка, {n} производ',
   'cart.aria.other': 'Кошничка, {n} производи',
 
-  'hero.eyebrow': 'Нарачка · Северна Македонија',
-  'hero.title1': 'Излези',
-  'hero.title2': 'од редот.',
+  'hero.eyebrow': 'Продавница за патики · Северна Македонија',
+  'hero.title1': 'Чекорај низ',
+  'hero.title2': 'кварот.',
+  'hero.chipNew': 'Нов модел',
   'hero.text': 'Nike, Jordan и New Balance, нарачани по барање. Избери го твојот пар, испрати барање, а ние ќе ти ги потврдиме достапноста и испораката.',
   'hero.shop': 'Купи сега',
   'hero.new': 'Нови модели',
 
+  'marquee.1': 'ПРОДАВНИЦА ЗА ПАТИКИ',
+  'marquee.2': 'НАРАЧКА',
+  'marquee.3': 'СЕВЕРНА МАКЕДОНИЈА',
+  'home.showcase': 'Ротација на кварот',
+  'home.showcaseSub': 'Најновите парови во вртење. Задржи го курсорот за пауза, допри пар за да го отвориш.',
+  'showcase.aria': 'Ротирачка изложба на патики',
   'home.featured': 'Издвоено',
   'home.featuredSub': 'Икони вредни за чекање.',
   'home.new': 'Нови модели',
@@ -262,11 +281,11 @@ export const mk = {
   'how.3.d': 'Ние ти ги потврдуваме достапноста и испораката.',
   'how.fine': 'Прикажаните производи се примерочни. Достапноста се потврдува по твоето барање.',
 
-  'footer.tag': 'Врвни патики по нарачка.',
+  'footer.tag': 'Продавница за патики. Врвни парови по нарачка.',
   'footer.store': 'Продавница',
   'footer.contact': 'Контакт',
   'footer.follow': 'Следи не',
-  'footer.legal': '© {year} REBELLION MK. Сите права се задржани.',
+  'footer.legal': '© {year} SOLE DISTRICT. Сите права се задржани.',
 
   'card.new': 'Ново',
 
@@ -389,7 +408,7 @@ export const mk = {
   'act.copy': 'Копирај ја пораката',
 
   'msg.subject': 'Барање за нарачка {ref}',
-  'msg.hello': 'Здраво REBELLION MK! Сакам да испратам барање за нарачка.',
+  'msg.hello': 'Здраво SOLE DISTRICT! Сакам да испратам барање за нарачка.',
   'msg.ref': 'Референца на нарачката: {ref}',
   'msg.total': 'Вкупно: {total}',
   'msg.name': 'Име: {v}',
@@ -415,7 +434,12 @@ export const mk = {
   'color.Teal': 'Тиркизна',
   'color.Green': 'Зелена',
   'color.Cement Grey': 'Цементно сива',
+  'color.Navy': 'Тегет',
+  'color.Multicolor': 'Повеќебојна',
 
+  'p.nike-sb-dunk-low-polaroid': 'Црн нубук, бел кожен панел и голем Swoosh во боите на виножито, со детали инспирирани од Polaroid на јазикот и во влошката. Dunk за скејт со изглед на колекционерско парче.',
+  'p.air-jordan-4-bred': 'Црн нубук, детали во цементно сива и огнено црвена боја. Видлив Air, обликувани алки, мрежести странични панели и Flight ознака: еден од најбараните Jordan 4.',
+  'p.nike-af1-flyknit-low': 'Лесна Flyknit горница во длабока тегет боја со бело Swoosh и чист бел ѓон. Силуетата на AF1, обновена да се чувствува речиси бестежинска.',
   'p.nike-air-force-1-low-white': 'Иконата. Чиста кожна горница и Air амортизација во целосно бело.',
   'p.nike-dunk-low-red': 'Теренска силуета во смела црвено-бела боја.',
   'p.air-jordan-1-retro-high-og': 'Оригиналот од 1985, обновен со врвна кожа и поддршка на високиот крој.',
