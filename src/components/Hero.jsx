@@ -12,6 +12,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
+        <img className="hero__photo" src="/images/lifestyle/hero-shop.jpg" alt="" width="1800" height="787" decoding="async" />
         <div className="hero__grid" />
         <span className="hero__orb hero__orb--a" />
         <span className="hero__orb hero__orb--b" />
