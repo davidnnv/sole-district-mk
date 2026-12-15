@@ -8,13 +8,16 @@ export const PRICE_RANGES = [
 
 export const SORT_OPTIONS = ['featured', 'newest', 'price-asc', 'price-desc'];
 
-export function filterProducts(list, { query, brand, size, price }) {
+export const AVAILABILITY = ['all', 'stock', 'preorder'];
+
+export function filterProducts(list, { query, brand, size, price, avail = 'all' }) {
   const q = query.trim().toLowerCase();
   const range = PRICE_RANGES.find((r) => r.id === price) || PRICE_RANGES[0];
   return list.filter((p) =>
     (!q || `${p.brand} ${p.name} ${p.category}`.toLowerCase().includes(q)) &&
     (brand === 'all' || p.brand === brand) &&
     (size === 'all' || p.sizes.includes(Number(size))) &&
+    (avail === 'all' || (avail === 'stock') === Boolean(p.inStock)) &&
     range.test(p.price)
   );
 }

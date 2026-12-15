@@ -2,18 +2,25 @@ import { useMemo, useState } from 'react';
 import ProductGrid from '../components/ProductGrid.jsx';
 import { products } from '../data/products.js';
 import { useI18n } from '../context/I18nContext.jsx';
-import { PRICE_RANGES, SORT_OPTIONS, filterProducts, sortProducts } from '../utils/catalog.js';
+import { AVAILABILITY, PRICE_RANGES, SORT_OPTIONS, filterProducts, sortProducts } from '../utils/catalog.js';
 
 const brands = [...new Set(products.map((p) => p.brand))].sort();
 const allSizes = [...new Set(products.flatMap((p) => p.sizes))].sort((a, b) => a - b);
-const DEFAULTS = { query: '', brand: 'all', size: 'all', price: 'all', sort: 'featured' };
+const DEFAULTS = { query: '', brand: 'all', size: 'all', price: 'all', avail: 'all', sort: 'featured' };
+// /shop?avail=stock opens the shop with the "In stock" filter already on.
+const initialFilters = () => {
+  try {
+    const a = new URLSearchParams(window.location.search).get('avail');
+    return AVAILABILITY.includes(a) ? { ...DEFAULTS, avail: a } : DEFAULTS;
+  } catch { return DEFAULTS; }
+};
 
 export default function ShopPage() {
   const { t } = useI18n();
-  const [f, setF] = useState(DEFAULTS);
+  const [f, setF] = useState(initialFilters);
   const set = (key) => (e) => setF((prev) => ({ ...prev, [key]: e.target.value }));
   const results = useMemo(() => sortProducts(filterProducts(products, f), f.sort), [f]);
-  const active = f.query || f.brand !== 'all' || f.size !== 'all' || f.price !== 'all';
+  const active = f.query || f.brand !== 'all' || f.size !== 'all' || f.price !== 'all' || f.avail !== 'all';
 
   return (
     <section className="section page-top">
@@ -37,6 +44,12 @@ export default function ShopPage() {
         <details className="filters" open>
           <summary>{t('shop.filters')}</summary>
           <div className="filters__grid">
+            <div className="field">
+              <label htmlFor="avail">{t('shop.avail')}</label>
+              <select id="avail" value={f.avail} onChange={set('avail')}>
+                {AVAILABILITY.map((a) => <option key={a} value={a}>{t(`avail.${a}`)}</option>)}
+              </select>
+            </div>
             <div className="field">
               <label htmlFor="brand">{t('shop.brand')}</label>
               <select id="brand" value={f.brand} onChange={set('brand')}>

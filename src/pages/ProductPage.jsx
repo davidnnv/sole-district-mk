@@ -78,10 +78,10 @@ export default function ProductPage() {
             </p>
           )}
 
-          <div className="preorder-box">
-            <h2>{t('pdp.preTitle')}</h2>
-            <p>{t('pdp.preText')}</p>
-            <p><strong>{t('pdp.etaLabel')}</strong> {t('pdp.eta')}</p>
+          <div className={`preorder-box${product.inStock ? ' preorder-box--stock' : ''}`}>
+            <h2>{product.inStock ? t('pdp.stockTitle') : t('pdp.preTitle')}</h2>
+            <p>{product.inStock ? t('pdp.stockText') : t('pdp.preText')}</p>
+            {!product.inStock && <p><strong>{t('pdp.etaLabel')}</strong> {t('pdp.eta')}</p>}
             <p><strong>{t('pdp.shipLabel')}</strong> {t('pdp.ship')}</p>
           </div>
         </div>

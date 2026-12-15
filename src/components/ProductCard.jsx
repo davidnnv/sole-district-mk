@@ -7,12 +7,13 @@ import { useTilt } from '../hooks/useTilt.js';
 export default function ProductCard({ product }) {
   const { t } = useI18n();
   const tilt = useTilt(9);
-  const { id, name, brand, price, oldPrice, discount, images, sizes, isNew } = product;
+  const { id, name, brand, price, oldPrice, discount, images, sizes, isNew, inStock } = product;
   return (
     <article className="card">
       <Link to={`/product/${id}`} className="card__link">
         <div className="card__media" ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave}>
           {isNew && <span className="badge">{t('card.new')}</span>}
+          {inStock && <span className="badge badge--stock">{t('card.stock')}</span>}
           {discount && <span className="badge badge--sale">{t('card.sale', { n: discount })}</span>}
           <ProductImage src={images[0]} alt={displayName(product)} />
           <span className="tilt-glare" aria-hidden="true" />
