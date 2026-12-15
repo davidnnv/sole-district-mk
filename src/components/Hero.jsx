@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="hero__grid" />
         <span className="hero__orb hero__orb--a" />
         <span className="hero__orb hero__orb--b" />
-        <img className="hero__mark" src="/images/logo-mark.png" alt="" />
+        <div className="hero__mark"><img src="/images/logo-mark.png" alt="" /></div>
       </div>
       <div className="container hero__inner">
         <div className="hero__copy">
