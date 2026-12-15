@@ -10,9 +10,7 @@ export default function Logo({ inverted = false }) {
         <img src="/images/logo-full.png" alt="" className="logo__img" width="1200" height="473" />
       ) : (
         <>
-          <span className="logo__mark" aria-hidden="true">
-            <img src="/images/logo-mark.png" alt="" className="logo__img" width="600" height="226" />
-          </span>
+          <img src="/images/logo-mark.png" alt="" className="logo__img" width="600" height="226" />
           <span className="logo__word" aria-hidden="true">Sole District</span>
         </>
       )}
