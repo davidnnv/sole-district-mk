@@ -1,9 +1,9 @@
 // Labels live in i18n/translations.js under price.<id> and sort.<id>.
 export const PRICE_RANGES = [
   { id: 'all', test: () => true },
-  { id: 'u150', test: (p) => p < 150 },
-  { id: '150-200', test: (p) => p >= 150 && p <= 200 },
-  { id: 'o200', test: (p) => p > 200 },
+  { id: 'u3500', test: (p) => p < 3500 },
+  { id: '3500-4200', test: (p) => p >= 3500 && p <= 4200 },
+  { id: 'o4200', test: (p) => p > 4200 },
 ];
 
 export const SORT_OPTIONS = ['featured', 'newest', 'price-asc', 'price-desc'];

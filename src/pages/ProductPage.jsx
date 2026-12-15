@@ -61,7 +61,11 @@ export default function ProductPage() {
           <p className="breadcrumb"><Link to="/shop">{t('nav.shop')}</Link> / {product.brand}</p>
           <p className="card__brand">{product.brand}</p>
           <h1 className="pdp__title">{product.name}</h1>
-          <p className="pdp__price">{formatPrice(product.price)}</p>
+          <p className="pdp__price">
+            {formatPrice(product.price)}
+            {product.oldPrice && <s className="price-old" aria-label={t('card.was', { price: formatPrice(product.oldPrice) })}>{formatPrice(product.oldPrice)}</s>}
+            {product.discount && <span className="sale-pill">{t('card.sale', { n: product.discount })}</span>}
+          </p>
           {product.colorway && <p className="card__sizes">{t('pdp.colour', { c: localizeColorway(t, product.colorway) })}</p>}
           <p className="pdp__desc">{localizeDescription(t, product)}</p>
 
