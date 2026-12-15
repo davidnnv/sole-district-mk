@@ -171,7 +171,22 @@ button { font: inherit; cursor: pointer; }
 .footer__text { color: #cfcfcf; font-size: .9rem; line-height: 1.5; margin: 0; max-width: 24ch; }
 .footer__made { display: block; margin-top: 6px; color: #b8b8b8; font-weight: 600; letter-spacing: .02em; }
 .footer__legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid #262626; font-size: .8rem; color: #8a8a8a; }
-@media (min-width: 800px) { .footer__inner { grid-template-columns: 1.6fr 1fr 1.4fr 1.2fr 1fr; } .footer__inner > :first-child { grid-column: auto; } }
+/* Footer: everything centered. Logo + tagline on top, link columns in an even grid, legal line at the bottom. */
+.footer { text-align: center; }
+.footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; justify-items: center; }
+.footer__inner > :first-child { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; padding-bottom: 36px; border-bottom: 1px solid #1f1f1f; width: 100%; }
+.footer__tag { margin-top: 14px; max-width: 34ch; }
+.footer__col { justify-items: center; width: 100%; }
+.footer__col a { margin: 0 auto; }
+.footer__text { margin: 0 auto; }
+.footer__legal { text-align: center; }
+.footer__made { display: block; }
+@media (min-width: 800px) {
+  .footer { padding-top: 72px; }
+  .footer__inner { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; margin: 0 auto; gap: 44px 32px; }
+  .footer__inner > :first-child { padding-bottom: 44px; }
+  .footer__legal { margin-top: 56px; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* Dark mode (default theme) */

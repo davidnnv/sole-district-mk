@@ -157,19 +157,46 @@
 .marquee__dot { width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* 3D rotating ring */
-.showcase { overflow: hidden; padding-bottom: 40px; }
-.ring { --w: clamp(150px, 26vw, 230px); --r: calc(var(--w) * 1.36); perspective: 1500px; height: calc(var(--w) * 1.6); margin-top: 24px; display: grid; place-items: center; }
-.ring__spin { position: relative; width: var(--w); height: calc(var(--w) * 1.3); transform-style: preserve-3d; animation: ring-spin 30s linear infinite; }
-.ring:hover .ring__spin, .ring:focus-within .ring__spin { animation-play-state: paused; }
-@keyframes ring-spin { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(-360deg); } }
-.ring__item { position: absolute; left: 0; top: 0; width: var(--w); backface-visibility: hidden;
-  transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r)); display: block; }
-.ring__img { display: block; aspect-ratio: 1/1; background: var(--photo-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 40px -20px rgba(0,0,0,.8), 0 0 0 1px var(--gray-200); }
-.ring__img img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
-.ring__img .sneaker-art { width: 80%; margin: auto; }
-.ring__name { display: block; margin-top: 10px; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: .85rem; }
-.ring__item:hover .ring__name { color: var(--accent-text); }
+/* Sneaker orbit: a draggable 3D ring. The front pair is lit; the rest fade back (--d is 1 at the front, 0 at the back). */
+.showcase { overflow: hidden; padding-bottom: 48px; }
+.orbit { --w: clamp(140px, 38vw, 230px); --r: calc(var(--w) * 1.5); position: relative; height: calc(var(--w) * 2); margin-top: 28px; display: grid; place-items: center;
+  perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.orbit:active { cursor: grabbing; }
+.orbit__ring { display: grid; place-items: center; transform-style: preserve-3d; }
+.orbit__spin { position: relative; width: var(--w); height: var(--w); transform-style: preserve-3d; transform: rotateX(-9deg); will-change: transform; }
+.orbit__item { --d: .5; position: absolute; left: 0; top: 0; width: var(--w); display: block; transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r)) scale(calc(.78 + var(--d) * .3));
+  opacity: calc(.2 + var(--d) * var(--d) * .8); -webkit-user-drag: none; }
+.orbit__img { display: block; aspect-ratio: 1/1; background: var(--photo-bg); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 40px -24px rgba(0,0,0,.9), 0 0 0 1px var(--gray-200); transition: box-shadow .4s var(--ease); }
+.orbit__img img { width: 100%; height: 100%; object-fit: contain; padding: 6%; pointer-events: none; -webkit-user-drag: none; }
+.orbit__img .sneaker-art { width: 80%; margin: auto; }
+.orbit__item.is-front .orbit__img { box-shadow: 0 0 0 2px var(--accent), 0 0 46px -4px rgba(212,255,61,.55), 0 30px 50px -24px rgba(0,0,0,.9); }
+.orbit__item:focus-visible { outline: none; }
+.orbit__item:focus-visible .orbit__img { box-shadow: 0 0 0 3px var(--accent-text); }
+/* Backdrop: big faded monogram, spotlight from above and a glowing floor ellipse that the ring "stands" on */
+.orbit__mark { position: absolute; left: 50%; top: 46%; width: min(120vw, 900px); aspect-ratio: 600/226; transform: translate(-50%, -50%);
+  background: url(/images/logo-mark.png) center / contain no-repeat; opacity: .05; pointer-events: none; }
+:root:not([data-theme="dark"]) .orbit__mark { filter: invert(1); opacity: .06; }
+.orbit__spot { position: absolute; left: 50%; top: -10%; width: min(90vw, 620px); height: 90%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(212,255,61,.2), transparent 70%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter: blur(10px); }
+.orbit__floor { position: absolute; left: 50%; bottom: 3%; width: calc(var(--r) * 2.9); height: calc(var(--r) * .62); transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(212,255,61,.22), transparent 66%); border: 1px solid rgba(212,255,61,.35);
+  box-shadow: inset 0 0 40px rgba(212,255,61,.12); animation: floor-pulse 4s ease-in-out infinite alternate; }
+.orbit__floor::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 1px dashed rgba(212,255,61,.4); animation: floor-turn 40s linear infinite; }
+@keyframes floor-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes floor-turn { to { transform: rotate(360deg); } }
+.orbit__panel { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 0; padding: 0 16px; }
+.orbit__info { min-width: min(60vw, 280px); text-align: center; }
+.orbit__brand { margin: 0; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text); font-weight: 700; }
+.orbit__name { margin: 4px 0 2px; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.2rem, 4vw, 1.7rem); text-transform: uppercase; line-height: 1.1; }
+.orbit__price { margin: 0 0 14px; font-weight: 600; }
+.orbit__cta { padding: 12px 26px; }
+.orbit__btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gray-200); background: transparent; color: var(--black); font-size: 1.3rem; cursor: pointer; flex: none; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.orbit__btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: scale(1.08); }
+.orbit__dots { display: flex; justify-content: center; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
+.orbit__dots li { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-200); transition: width .35s var(--ease), background .35s; }
+.orbit__dots li.is-on { width: 26px; border-radius: 4px; background: var(--accent); }
 
 /* Scroll progress line under the header (browsers that support scroll timelines) */
 @supports (animation-timeline: scroll()) {
@@ -181,9 +208,7 @@
 /* Reduced motion: everything is shown flat and still */
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
-  .ring { height: auto; perspective: none; display: block; }
-  .ring__spin { display: flex; gap: 14px; width: auto; height: auto; overflow-x: auto; padding: 0 20px 12px; transform: none !important; }
-  .ring__item { position: static; flex: 0 0 var(--w); transform: none; backface-visibility: visible; }
+  .orbit__floor, .orbit__floor::after { animation: none; }
   .marquee { transform: none; width: 100%; margin-left: 0; }
 }
 
