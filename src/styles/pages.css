@@ -191,3 +191,19 @@
 .badge--sale { left: auto; right: 10px; background: #0a0a0a; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
 .price-old { margin-left: 8px; color: var(--gray-500); font-weight: 400; font-size: .85em; text-decoration: line-through; }
 .sale-pill { margin-left: 10px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800; font-size: .75rem; letter-spacing: .06em; vertical-align: middle; }
+
+/* Header logo: bigger, glowing, with an accent shine that sweeps through the monogram and a springy hover */
+.logo__mark { position: relative; display: inline-block; line-height: 0; animation: logo-in .9s var(--ease) both; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.logo__mark::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(/images/logo-mark.png) center / contain no-repeat; mask: url(/images/logo-mark.png) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 38%, var(--accent) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat;
+  animation: logo-shine 4.8s ease-in-out 1.2s infinite; }
+:root[data-theme="dark"] .header .logo__img { filter: drop-shadow(0 0 10px rgba(212,255,61,.28)); animation: logo-glow 3.6s ease-in-out infinite alternate; }
+.logo:hover .logo__mark { transform: skewX(-10deg) scale(1.08) rotate(-2deg); }
+.logo:hover .logo__mark::after { animation-duration: 1.1s; animation-delay: 0s; }
+.logo__word { transition: letter-spacing .45s var(--ease), color .25s; }
+.logo:hover .logo__word { letter-spacing: .22em; color: var(--accent-text); }
+@keyframes logo-in { from { opacity: 0; transform: translateX(-18px) scale(.8) skewX(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes logo-shine { 0% { background-position: 160% 0; } 38%, 100% { background-position: -60% 0; } }
+@keyframes logo-glow { from { filter: drop-shadow(0 0 4px rgba(212,255,61,.12)); } to { filter: drop-shadow(0 0 14px rgba(212,255,61,.5)); } }
+@media (prefers-reduced-motion: reduce) { .logo__mark, .logo__mark::after, .header .logo__img { animation: none !important; } .logo:hover .logo__mark { transform: none; } }
