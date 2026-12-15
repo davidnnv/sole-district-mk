@@ -82,6 +82,7 @@ export default function ProductPage() {
             <h2>{t('pdp.preTitle')}</h2>
             <p>{t('pdp.preText')}</p>
             <p><strong>{t('pdp.etaLabel')}</strong> {t('pdp.eta')}</p>
+            <p><strong>{t('pdp.shipLabel')}</strong> {t('pdp.ship')}</p>
           </div>
         </div>
       </div>

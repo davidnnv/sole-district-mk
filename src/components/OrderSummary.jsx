@@ -1,5 +1,5 @@
 import ProductImage from './ProductImage.jsx';
-import { displayName, formatPrice } from '../data/products.js';
+import { displayName, formatLine, formatTotal } from '../data/products.js';
 import { useI18n } from '../context/I18nContext.jsx';
 
 // items: [{ key, name, brand, size, qty, price, image }]
@@ -17,12 +17,12 @@ export default function OrderSummary({ items, total, title }) {
               <p className="summary__name">{displayName(i)}</p>
               <p className="summary__meta">{t('sum.meta', { size: i.size, qty: i.qty })}</p>
             </div>
-            <p className="summary__price">{formatPrice(i.price * i.qty)}</p>
+            <p className="summary__price">{formatLine(i.price, i.qty)}</p>
           </li>
         ))}
       </ul>
       <div className="summary__row"><span>{t('sum.delivery')}</span><span>{t('sum.confirmed')}</span></div>
-      <div className="summary__row summary__row--total"><span>{t('sum.total')}</span><span>{formatPrice(total)}</span></div>
+      <div className="summary__row summary__row--total"><span>{t('sum.total')}</span><span>{formatTotal(items)}</span></div>
     </section>
   );
 }

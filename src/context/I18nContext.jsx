@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { dictionaries } from '../i18n/translations.js';
+import { setPriceLang } from '../data/products.js';
 
 const LANG_KEY = 'sole-district-lang';
 const LANGS = ['en', 'mk'];
@@ -17,6 +18,7 @@ const I18nContext = createContext(null);
 
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(initialLang);
+  setPriceLang(lang); // prices are rendered by children below, so set the currency first
 
   useEffect(() => {
     document.documentElement.lang = lang;

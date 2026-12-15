@@ -6,6 +6,9 @@
 const img = (id, count = 1) => Array.from({ length: count }, (_, i) => `/images/products/${id}-${i + 1}.jpg`);
 
 export const products = [
+  { id: 'air-jordan-3-fire-red', name: 'Air Jordan 3 Retro Fire Red', brand: 'Jordan', price: 4700, colorway: 'White / Fire Red / Cement Grey', category: 'Basketball', addedAt: '2026-12-15',
+    description: 'White tumbled leather with fire-red accents, elephant-print overlays and a visible Air unit.',
+    images: img('air-jordan-3-fire-red', 2), sizes: [40, 41, 42, 43, 44, 45, 46], isNew: true, isFeatured: true, bestSeller: true },
   // Sole District drop: photos in /public/images/products (dunk has 3 views for the gallery).
   { id: 'nike-sb-dunk-low-polaroid', name: 'SB Dunk Low Pro Polaroid', brand: 'Nike', price: 4800, colorway: 'Black / White / Multicolor', category: 'Skate', addedAt: '2026-12-14',
     description: 'Black nubuck, a white leather quarter and an oversized rainbow-gradient Swoosh, with Polaroid details inside the tongue and insole.',
@@ -18,7 +21,7 @@ export const products = [
     images: img('nike-af1-flyknit-low', 3), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: true, isFeatured: true, bestSeller: false },
   { id: 'nike-air-force-1-low-white', name: 'Air Force 1 \u201907', brand: 'Nike', price: 3000, oldPrice: 4000, discount: 25, colorway: 'White', category: 'Lifestyle', addedAt: '2026-09-02',
     description: 'The icon. Clean leather upper and Air cushioning in all-white.',
-    images: img('nike-air-force-1-low-white', 3), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: false, isFeatured: true, bestSeller: true },
+    images: img('nike-air-force-1-low-white', 2), sizes: [38, 39, 40, 41, 42, 43, 44, 45], isNew: false, isFeatured: true, bestSeller: true },
   { id: 'nike-dunk-low-red', name: 'Dunk Low Retro', brand: 'Nike', price: 3300, oldPrice: 4400, discount: 25, colorway: 'Red / White', category: 'Lifestyle', addedAt: '2026-10-20',
     description: 'Court-born silhouette in a bold red and white colorway.',
     images: img('nike-dunk-low-red', 3), sizes: [38, 39, 40, 41, 42, 43, 44], isNew: true, isFeatured: true, bestSeller: true },
@@ -55,5 +58,17 @@ export const bestSellers = products.filter((p) => p.bestSeller);
 export const getProductById = (id) => products.find((p) => p.id === id);
 // "Jordan" + "Air Jordan 1" -> "Air Jordan 1" (no doubled brand); "Nike" + "Dunk Low" -> "Nike Dunk Low".
 export const displayName = ({ brand, name }) => (name.toLowerCase().includes(brand.toLowerCase()) ? name : `${brand} ${name}`);
-// Prices are in Macedonian denars: 3600 -> "3.600 MKD".
-export const formatPrice = (value) => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} MKD`;
+// Prices are stored in Macedonian denars. The MK site shows "3.600 MKD"; the EN site shows euros ("\u20ac59").
+// The shown currency follows the selected language (set by the I18nProvider).
+export const EUR_RATE = 61.5; // MKD per EUR (approx., rounded to whole euros for display)
+let priceLang = 'en';
+export const setPriceLang = (lang) => { priceLang = lang; };
+export const toEuro = (mkd) => Math.round(mkd / EUR_RATE);
+const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export const formatPrice = (value) => (priceLang === 'mk' ? `${dots(value)} MKD` : `\u20ac${toEuro(value)}`);
+// Sum of lines [{ price, qty }]; in euros each unit is rounded first so the lines always add up to the total.
+export const formatTotal = (lines) => (priceLang === 'mk'
+  ? `${dots(lines.reduce((s, l) => s + l.price * l.qty, 0))} MKD`
+  : `\u20ac${lines.reduce((s, l) => s + toEuro(l.price) * l.qty, 0)}`);
+// A single line (unit price x quantity), consistent with formatTotal.
+export const formatLine = (price, qty) => formatTotal([{ price, qty }]);

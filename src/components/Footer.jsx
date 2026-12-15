@@ -18,6 +18,10 @@ export default function Footer() {
           <Link to="/new-arrivals">{t('nav.new')}</Link>
         </nav>
         <div className="footer__col">
+          <h2 className="footer__h">{t('footer.ship')}</h2>
+          <p className="footer__text">{t('footer.shipText')}</p>
+        </div>
+        <div className="footer__col">
           <h2 className="footer__h">{t('footer.contact')}</h2>
           <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
         </div>
@@ -28,7 +32,9 @@ export default function Footer() {
           </div>
         )}
       </div>
-      <p className="container footer__legal">{t('footer.legal', { year: new Date().getFullYear() })}</p>
+      <p className="container footer__legal">
+        {t('footer.legal', { year: new Date().getFullYear() })} <span className="footer__made">{t('footer.madeBy')}</span>
+      </p>
     </footer>
   );
 }

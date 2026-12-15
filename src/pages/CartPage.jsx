@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import ProductImage from '../components/ProductImage.jsx';
 import QuantityControl from '../components/QuantityControl.jsx';
-import { formatPrice } from '../data/products.js';
+import { formatLine, formatTotal } from '../data/products.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useI18n } from '../context/I18nContext.jsx';
 
 export default function CartPage() {
-  const { lines, subtotal, count, maxQty, setQty, removeItem } = useCart();
+  const { lines, count, maxQty, setQty, removeItem } = useCart();
   const { t } = useI18n();
 
   if (!lines.length) {
@@ -37,15 +37,15 @@ export default function CartPage() {
                     <button type="button" className="text-link" onClick={() => removeItem(l.key)}>{t('cartPage.remove')}</button>
                   </div>
                 </div>
-                <p className="cart-item__price">{formatPrice(l.product.price * l.qty)}</p>
+                <p className="cart-item__price">{formatLine(l.product.price, l.qty)}</p>
               </li>
             ))}
           </ul>
           <aside className="cart-total">
             <h2 className="summary__title">{t('cartPage.summary')}</h2>
-            <div className="summary__row"><span>{t('cartPage.subtotal')}</span><span>{formatPrice(subtotal)}</span></div>
+            <div className="summary__row"><span>{t('cartPage.subtotal')}</span><span>{formatTotal(lines.map((l) => ({ price: l.product.price, qty: l.qty })))}</span></div>
             <div className="summary__row"><span>{t('sum.delivery')}</span><span>{t('sum.confirmed')}</span></div>
-            <div className="summary__row summary__row--total"><span>{t('sum.total')}</span><span>{formatPrice(subtotal)}</span></div>
+            <div className="summary__row summary__row--total"><span>{t('sum.total')}</span><span>{formatTotal(lines.map((l) => ({ price: l.product.price, qty: l.qty })))}</span></div>
             <p className="fineprint">{t('cartPage.note')}</p>
             <Link to="/checkout" className="btn btn--primary btn--block">{t('cartPage.checkout')}</Link>
           </aside>

@@ -53,7 +53,7 @@ export const en = {
   'how.2.t': 'Request',
   'how.2.d': 'Send your order request. No payment now.',
   'how.3.t': 'Confirm',
-  'how.3.d': 'We confirm availability and delivery with you.',
+  'how.3.d': 'We confirm availability and delivery with you. We ship to North Macedonia, Kosovo, Albania and Serbia.',
   'how.fine': 'Products shown are sample listings. Availability is confirmed after your request.',
 
   'footer.tag': 'Sneaker store. Premium pairs by preorder.',
@@ -61,6 +61,9 @@ export const en = {
   'footer.contact': 'Contact',
   'footer.follow': 'Follow',
   'footer.legal': '© {year} SOLE DISTRICT. All rights reserved.',
+  'footer.madeBy': 'Made by iomys',
+  'footer.ship': 'Delivery',
+  'footer.shipText': 'We deliver to North Macedonia, Kosovo, Albania and Serbia.',
 
   'card.new': 'New',
 
@@ -80,9 +83,9 @@ export const en = {
   'shop.noMatch': 'No matches',
   'shop.noMatchSub': 'Try a different search or clear your filters.',
   'price.all': 'Any price',
-  'price.u3500': 'Under 3.500 MKD',
-  'price.3500-4200': '3.500 – 4.200 MKD',
-  'price.o4200': 'Over 4.200 MKD',
+  'price.u3500': 'Under €57',
+  'price.3500-4200': '€57 – €68',
+  'price.o4200': 'Over €68',
   'card.sale': '-{n}%',
   'card.was': 'Was {price}',
   'sort.featured': 'Featured',
@@ -106,6 +109,8 @@ export const en = {
   'pdp.preText': 'This sneaker is ordered on request. Availability is confirmed with you before your order is finalized, and no payment is taken online.',
   'pdp.etaLabel': 'Estimated delivery:',
   'pdp.eta': 'Typically 2–4 weeks after we confirm your order (to be confirmed per item).',
+  'pdp.shipLabel': 'Delivery to:',
+  'pdp.ship': 'North Macedonia, Kosovo, Albania and Serbia.',
 
   'cartPage.emptyTitle': 'Your cart is empty',
   'cartPage.emptySub': 'Pick a pair and select your size to get started.',
@@ -212,6 +217,7 @@ export const en = {
   'color.Green': 'Green',
   'color.Cement Grey': 'Cement Grey',
   'color.Navy': 'Navy',
+  'color.Fire Red': 'Fire Red',
   'color.Multicolor': 'Multicolor',
 
   'p.nike-sb-dunk-low-polaroid': 'Black nubuck, a white leather quarter and an oversized rainbow-gradient Swoosh, with Polaroid details inside the tongue and insole. A skate-ready Dunk with a collector look.',
@@ -224,6 +230,7 @@ export const en = {
   'p.nike-air-max-90': 'Waffle outsole, stitched overlays and a visible Max Air unit.',
   'p.new-balance-9060': 'Futuristic, chunky and layered. Inspired by the 99X series.',
   'p.air-jordan-3-retro': 'Elephant-print overlays and a visible Air unit from 1988.',
+  'p.air-jordan-3-fire-red': 'White tumbled leather with fire-red accents, elephant-print overlays and a visible Air unit.',
   'p.new-balance-550': 'Vintage basketball lines in a clean leather build.',
   'p.nike-vomero-5': 'Technical running look with layered mesh and Zoom Air cushioning.',
   'p.adidas-samba-og': 'Terrace classic with suede overlays and a gum sole.',
@@ -280,7 +287,7 @@ export const mk = {
   'how.2.t': 'Побарај',
   'how.2.d': 'Испрати барање за нарачка. Без плаќање сега.',
   'how.3.t': 'Потврда',
-  'how.3.d': 'Ние ти ги потврдуваме достапноста и испораката.',
+  'how.3.d': 'Ние ти ги потврдуваме достапноста и испораката. Испорачуваме во Северна Македонија, Косово, Албанија и Србија.',
   'how.fine': 'Прикажаните производи се примерочни. Достапноста се потврдува по твоето барање.',
 
   'footer.tag': 'Продавница за патики. Врвни парови по нарачка.',
@@ -288,6 +295,9 @@ export const mk = {
   'footer.contact': 'Контакт',
   'footer.follow': 'Следи не',
   'footer.legal': '© {year} SOLE DISTRICT. Сите права се задржани.',
+  'footer.madeBy': 'Направено од iomys',
+  'footer.ship': 'Испорака',
+  'footer.shipText': 'Испорачуваме во Северна Македонија, Косово, Албанија и Србија.',
 
   'card.new': 'Ново',
 
@@ -333,6 +343,8 @@ export const mk = {
   'pdp.preText': 'Оваа патика се нарачува по барање. Достапноста ти се потврдува пред да се финализира нарачката, а плаќање не се врши онлајн.',
   'pdp.etaLabel': 'Проценета испорака:',
   'pdp.eta': 'Обично 2–4 недели откако ќе ја потврдиме нарачката (се потврдува за секој производ).',
+  'pdp.shipLabel': 'Испорака до:',
+  'pdp.ship': 'Северна Македонија, Косово, Албанија и Србија.',
 
   'cartPage.emptyTitle': 'Твојата кошничка е празна',
   'cartPage.emptySub': 'Избери пар и големина за да започнеш.',
@@ -439,6 +451,7 @@ export const mk = {
   'color.Green': 'Зелена',
   'color.Cement Grey': 'Цементно сива',
   'color.Navy': 'Тегет',
+  'color.Fire Red': 'Огнено црвена',
   'color.Multicolor': 'Повеќебојна',
 
   'p.nike-sb-dunk-low-polaroid': 'Црн нубук, бел кожен панел и голем Swoosh во боите на виножито, со детали инспирирани од Polaroid на јазикот и во влошката. Dunk за скејт со изглед на колекционерско парче.',
@@ -451,6 +464,7 @@ export const mk = {
   'p.nike-air-max-90': 'Waffle ѓон, шиени преклопи и видлива Max Air единица.',
   'p.new-balance-9060': 'Футуристичка, масивна и слоевита. Инспирирана од серијата 99X.',
   'p.air-jordan-3-retro': 'Преклопи со слонски принт и видлива Air единица од 1988.',
+  'p.air-jordan-3-fire-red': 'Бела кожа со огнено црвени детали, преклопи со слонски принт и видлива Air единица.',
   'p.new-balance-550': 'Винтиџ кошаркарски линии во чиста кожна изведба.',
   'p.nike-vomero-5': 'Технички изглед за трчање со слоевита мрежа и Zoom Air амортизација.',
   'p.adidas-samba-og': 'Класик од теренот со велурени преклопи и гумен ѓон.',

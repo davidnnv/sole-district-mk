@@ -1,17 +1,17 @@
-import { displayName, formatPrice } from '../data/products.js';
+import { displayName, formatLine, formatTotal } from '../data/products.js';
 
 export const orderSubject = (order, t) => t('msg.subject', { ref: order.ref });
 
 // Builds the order email text in the language currently selected in the app.
 export function buildOrderMessage(order, t) {
   const c = order.customer;
-  const lines = order.items.map((i) => `${i.qty}x ${displayName(i)} - EU ${i.size} - ${formatPrice(i.price * i.qty)}`);
+  const lines = order.items.map((i) => `${i.qty}x ${displayName(i)} - EU ${i.size} - ${formatLine(i.price, i.qty)}`);
   return [
     t('msg.hello'),
     '',
     t('msg.ref', { ref: order.ref }),
     ...lines,
-    t('msg.total', { total: formatPrice(order.total) }),
+    t('msg.total', { total: formatTotal(order.items) }),
     '',
     t('msg.name', { v: c.fullName }),
     t('msg.phone', { v: c.phone }),
