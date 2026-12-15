@@ -4,7 +4,7 @@ import { displayName, formatPrice, getProductById } from '../data/products.js';
 import { useI18n } from '../context/I18nContext.jsx';
 import { useTilt } from '../hooks/useTilt.js';
 
-const heroProduct = getProductById('nike-sb-dunk-low-polaroid');
+const heroProduct = getProductById('air-jordan-4-sb-pine-green');
 
 export default function Hero() {
   const { t } = useI18n();
